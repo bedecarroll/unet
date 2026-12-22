@@ -76,7 +76,7 @@ fi
 if grep -Ei "[[:space:]]([0-9]+)[[:space:]]+failed" "${run_dir}/coverage.log" >/dev/null 2>&1; then
   echo "[status] Failed tests (top 20):"
   # Prefer the 'failures:' section if present.
-  if sed -n '/^failures:/,/^$/p' "${run_dir}/coverage.log" | sed '1d;/^$/q' | head -n 1 | grep -q .; then
+  if [[ -n "$(sed -n '/^failures:/{n;p;q;}' "${run_dir}/coverage.log")" ]]; then
     sed -n '/^failures:/,/^$/p' "${run_dir}/coverage.log" | sed '1d;/^$/q' | head -n 20 || true
   else
     # Fallback: capture panic lines with test names.
